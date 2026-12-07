@@ -1,0 +1,482 @@
+/* ============ BASE ============ */
+:root {
+    --fondo: #0a0c10;
+    --tarjeta: #14171f;
+    --borde: #262b36;
+    --azul: #66b2ff;
+    --texto: #ffffff;
+    --texto-suave: #c5cad4;
+    --ancho: 1100px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Urbanist", sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+h1, h2, h3, h4 {
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.resaltado {
+    color: var(--azul);
+}
+
+/* Contenedor centrado para todas las secciones */
+main > section {
+    max-width: var(--ancho);
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+    scroll-margin-top: 4rem;
+}
+
+/* ============ BOTONES ============ */
+.btn {
+    display: inline-block;
+    background: var(--azul);
+    color: #0a0c10;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.4rem;
+    border-radius: 8px;
+    border: 1px solid var(--azul);
+    transition: opacity 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--texto);
+    border: 1px solid var(--texto-suave);
+}
+
+.link-sub {
+    color: var(--azul);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    margin-left: 2rem;
+}
+
+/* ============ HEADER ============ */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem max(1.5rem, calc((100% - var(--ancho)) / 2 + 1.5rem));
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.site-header nav ul {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+}
+
+.site-header nav a {
+    font-size: 0.85rem;
+}
+
+.site-header nav a:not(.btn):hover {
+    color: var(--azul);
+}
+
+.site-header .btn {
+    padding: 0.5rem 1rem;
+}
+
+/* ============ HERO ============ */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.hero-texto h1 {
+    font-size: 3rem;
+    margin-bottom: 1.25rem;
+}
+
+.hero-texto p {
+    color: var(--texto-suave);
+    max-width: 400px;
+    margin-bottom: 1.75rem;
+}
+
+.hero > img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 30px 10px 10px 90px;
+}
+
+/* ============ MARCAS ============ */
+.marcas {
+    padding-top: 0;
+}
+
+.marcas > p {
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.brand-carousel {
+    overflow: hidden;
+    border-top: 1px solid var(--borde);
+    border-bottom: 1px solid var(--borde);
+    padding: 1.5rem 0;
+}
+
+.brand-carousel .carousel-box {
+    display: flex;
+    width: 200%;
+    animation: rotar-marcas 20s linear infinite;
+}
+
+.brand-carousel .carousel-element {
+    flex: 0 0 10%; /* 10% de 200% = 20% del contenedor → caben 5 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 1rem;
+}
+
+.brand-carousel img {
+    max-width: 100%;
+    height: 40px;
+    object-fit: contain;
+}
+
+@keyframes rotar-marcas {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+/* ============ SERVICIOS ============ */
+#servicios {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.servicios-texto h2 {
+    font-size: 1.9rem;
+    margin-bottom: 1.25rem;
+}
+
+.servicios-texto p {
+    color: var(--texto-suave);
+    margin-bottom: 1.5rem;
+}
+
+.servicios {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.servicios article {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    padding: 1.5rem;
+}
+
+.servicios article i {
+    display: block;
+    font-size: 1.6rem;
+    color: var(--azul);
+    margin-bottom: 1rem;
+}
+
+.servicios article h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+}
+
+.servicios article p {
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+    margin-bottom: 1rem;
+}
+
+.servicios article a {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.servicios article.destacada {
+    background: var(--azul);
+    border-color: var(--azul);
+    color: #0a0c10;
+}
+
+.servicios article.destacada i,
+.servicios article.destacada p {
+    color: #0a0c10;
+}
+
+/* ============ PROCESO ============ */
+#proceso {
+    text-align: center;
+}
+
+#proceso > h2 {
+    font-size: 1.6rem;
+}
+
+#proceso > p {
+    color: var(--texto-suave);
+    margin-bottom: 2.5rem;
+}
+
+.pasos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.pasos article {
+    padding: 0 1rem;
+}
+
+.pasos .numero {
+    position: relative;
+    font-size: 3rem;
+    font-weight: 500;
+    color: #b9bdc7;
+    padding-bottom: 1.5rem;
+}
+
+/* La línea horizontal: cada número dibuja su tramo */
+.pasos .numero::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4px;
+    height: 1px;
+    background: var(--azul);
+}
+
+/* El punto azul */
+.pasos .numero::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--azul);
+    transform: translateX(-50%);
+}
+
+/* La línea empieza en el primer punto y termina en el último */
+.pasos article:first-child .numero::before {
+    left: 50%;
+}
+
+.pasos article:last-child .numero::before {
+    right: 50%;
+}
+
+.pasos h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0.75rem 0 0.5rem;
+}
+
+.pasos article p:not(.numero) {
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+}
+
+/* ============ PROYECTOS ============ */
+.proyectos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.proyectos-header h2 {
+    font-size: 1.6rem;
+}
+
+.flechas {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.flechas button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: var(--azul);
+    color: #0a0c10;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.project-carousel {
+    overflow: hidden;
+}
+
+.project-carousel .carousel-box {
+    display: flex;
+    width: 300%;
+    animation: rotar-proyectos 12s ease-in-out infinite;
+}
+
+.project-carousel .carousel-element {
+    flex: 0 0 calc(100% / 6); /* 6 elementos → cada uno es 50% del contenedor */
+    height: 300px;
+    padding: 0 0.5rem;
+}
+
+.project-carousel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 24px;
+}
+
+@keyframes rotar-proyectos {
+    0%, 40%  { transform: translateX(0); }
+    50%, 90% { transform: translateX(-33.3333%); }
+    100%     { transform: translateX(-66.6666%); }
+}
+
+/* ============ FOOTER ============ */
+footer {
+    border-top: 1px solid var(--borde);
+    padding: 3rem max(1.5rem, calc((100% - var(--ancho)) / 2 + 1.5rem)) 1.5rem;
+    scroll-margin-top: 4rem;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    gap: 3rem;
+    padding-bottom: 2rem;
+}
+
+.footer-marca p,
+.footer-contacto p {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    margin-top: 0.75rem;
+    max-width: 320px;
+}
+
+.footer-contacto .btn {
+    margin-top: 1rem;
+}
+
+footer h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.footer-nav li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-nav a {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+.footer-nav a:hover {
+    color: var(--azul);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--borde);
+    padding-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+}
+
+.redes {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 1.25rem;
+}
+
+.redes a:hover {
+    color: var(--azul);
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 800px) {
+    .site-header nav {
+        display: none; /* para el reto basta; un menú móvil necesitaría JS */
+    }
+
+    .hero,
+    #servicios,
+    .footer-top {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-texto h1 {
+        font-size: 2.2rem;
+    }
+
+    .pasos {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 2rem;
+    }
+
+    .pasos .numero::before {
+        display: none;
+    }
+
+    .servicios {
+        grid-template-columns: 1fr;
+    }
+}
